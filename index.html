@@ -377,12 +377,24 @@ footer {
   section { opacity: 1; transform: none; filter: none; }
 }
 
+
+/* Cinematic recruiter portrait */
+header { gap: 14px; }
+.hero-portrait-wrap { position: relative; width: min(430px, 86vw); margin: 8px auto 22px; z-index: 1; }
+.hero-portrait-wrap::before { content: ""; position: absolute; inset: -9px; border: 1px solid rgba(112,225,232,.7); border-radius: 18px; box-shadow: 0 0 24px rgba(112,225,232,.28), 0 0 48px rgba(245,198,106,.16); animation: portraitGlow 3.8s ease-in-out infinite alternate; }
+.hero-portrait { display: block; width: 100%; height: auto; max-height: 430px; object-fit: cover; object-position: center 28%; border-radius: 12px; border: 2px solid rgba(245,198,106,.75); box-shadow: 0 22px 60px rgba(0,0,0,.48); animation: portraitFloat 6s ease-in-out infinite; }
+@keyframes portraitFloat { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-9px) scale(1.012); } }
+@keyframes portraitGlow { from { opacity: .55; transform: scale(.99); } to { opacity: 1; transform: scale(1.015); } }
+@media (min-width: 800px) { .hero-portrait-wrap { width: min(520px, 46vw); } .hero-portrait { max-height: 480px; } }
+@media (prefers-reduced-motion: reduce) { .hero-portrait, .hero-portrait-wrap::before { animation: none; } }
+
 </style>
 </head>
 
 <body>
 
 <header>
+  <div class="hero-portrait-wrap"><img class="hero-portrait" src="assets/ayra-hero.png" alt="Cinematic illustration for AYRA, Senior US IT Recruiter and Bench Sales Recruiter"></div>
   <h1>AYRA</h1>
   <p>Senior US IT Recruiter | Bench Sales Recruiter</p>
   <p>Connecting IT Talent with the Right Opportunities</p>
